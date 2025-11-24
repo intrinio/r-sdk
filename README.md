@@ -7,8 +7,8 @@ Welcome to the Intrinio API! Through our Financial Data Marketplace, we offer a 
 
 ## Overview
 
-- API version: 2.112.0
-- Package version: 1.41.0
+- API version: 2.115.0
+- Package version: 1.42.0
 
 The new Intrinio R SDK wraps all API v2 endpoints into an easy-to-use set of classes, methods, and response objects.
 
@@ -92,6 +92,8 @@ A listing of classes and methods is also provided below:
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *IntrinioSDK::BulkDownloadsApi* | [**get_bulk_download_links**](docs/BulkDownloadsApi.md#get_bulk_download_links) | **GET** /bulk_downloads/links | All Links
+*IntrinioSDK::CompanyApi* | [**all_expected_earnings_dates**](docs/CompanyApi.md#all_expected_earnings_dates) | **GET** /companies/upcoming_earnings | All Expected Earnings Dates
+*IntrinioSDK::CompanyApi* | [**expected_earnings_dates_by_company**](docs/CompanyApi.md#expected_earnings_dates_by_company) | **GET** /companies/{identifier}/upcoming_earnings | Expected Earnings Dates by Company
 *IntrinioSDK::CompanyApi* | [**get_all_companies**](docs/CompanyApi.md#get_all_companies) | **GET** /companies | All Companies
 *IntrinioSDK::CompanyApi* | [**get_all_companies_daily_metrics**](docs/CompanyApi.md#get_all_companies_daily_metrics) | **GET** /companies/daily_metrics | All Companies daily metrics
 *IntrinioSDK::CompanyApi* | [**get_all_company_news**](docs/CompanyApi.md#get_all_company_news) | **GET** /companies/news | All News
@@ -127,9 +129,12 @@ Class | Method | HTTP request | Description
 *IntrinioSDK::ETFsApi* | [**get_all_etfs**](docs/ETFsApi.md#get_all_etfs) | **GET** /etfs | All ETFs
 *IntrinioSDK::ETFsApi* | [**get_etf**](docs/ETFsApi.md#get_etf) | **GET** /etfs/{identifier} | Lookup ETF
 *IntrinioSDK::ETFsApi* | [**get_etf_analytics**](docs/ETFsApi.md#get_etf_analytics) | **GET** /etfs/{identifier}/analytics | ETF Analytics
+*IntrinioSDK::ETFsApi* | [**get_etf_historical_nav_flows**](docs/ETFsApi.md#get_etf_historical_nav_flows) | **GET** /etfs/{identifier}/nav_flows/historical | Exchange Traded Fund (ETF) Historical NAV Flows
 *IntrinioSDK::ETFsApi* | [**get_etf_historical_stats**](docs/ETFsApi.md#get_etf_historical_stats) | **GET** /etfs/{identifier}/historical_stats | Exchange Traded Fund (ETF) Historical Stats
 *IntrinioSDK::ETFsApi* | [**get_etf_holdings**](docs/ETFsApi.md#get_etf_holdings) | **GET** /etfs/{identifier}/holdings | ETF Holdings
+*IntrinioSDK::ETFsApi* | [**get_etf_nav_flows**](docs/ETFsApi.md#get_etf_nav_flows) | **GET** /etfs/{identifier}/nav_flows | Exchange Traded Fund (ETF) NAV Flows
 *IntrinioSDK::ETFsApi* | [**get_etf_stats**](docs/ETFsApi.md#get_etf_stats) | **GET** /etfs/{identifier}/stats | Exchange Traded Fund (ETF) Stats
+*IntrinioSDK::ETFsApi* | [**get_etfs_nav_flows**](docs/ETFsApi.md#get_etfs_nav_flows) | **GET** /etfs/nav_flows | Exchange Traded Funds (ETFs) Latest NAV Flows
 *IntrinioSDK::ETFsApi* | [**search_etfs**](docs/ETFsApi.md#search_etfs) | **GET** /etfs/search | Search ETFs
 *IntrinioSDK::FilingApi* | [**get_all_filings**](docs/FilingApi.md#get_all_filings) | **GET** /filings | All Filings
 *IntrinioSDK::FilingApi* | [**get_all_notes**](docs/FilingApi.md#get_all_notes) | **GET** /filings/notes | All Filing Notes
@@ -348,11 +353,13 @@ Class | Method | HTTP request | Description
 ## Models
 
  - [IntrinioSDK::AccumulationDistributionIndexTechnicalValue](docs/AccumulationDistributionIndexTechnicalValue.md)
+ - [IntrinioSDK::ApiResponseAllExpectedEarningsDates](docs/ApiResponseAllExpectedEarningsDates.md)
  - [IntrinioSDK::ApiResponseBulkDownloadLinks](docs/ApiResponseBulkDownloadLinks.md)
  - [IntrinioSDK::ApiResponseCompanies](docs/ApiResponseCompanies.md)
  - [IntrinioSDK::ApiResponseCompaniesSearch](docs/ApiResponseCompaniesSearch.md)
  - [IntrinioSDK::ApiResponseCompanyAnswers](docs/ApiResponseCompanyAnswers.md)
  - [IntrinioSDK::ApiResponseCompanyDailyMetrics](docs/ApiResponseCompanyDailyMetrics.md)
+ - [IntrinioSDK::ApiResponseCompanyExpectedEarningsDates](docs/ApiResponseCompanyExpectedEarningsDates.md)
  - [IntrinioSDK::ApiResponseCompanyFilings](docs/ApiResponseCompanyFilings.md)
  - [IntrinioSDK::ApiResponseCompanyFundamentals](docs/ApiResponseCompanyFundamentals.md)
  - [IntrinioSDK::ApiResponseCompanyHistoricalData](docs/ApiResponseCompanyHistoricalData.md)
@@ -529,8 +536,13 @@ Class | Method | HTTP request | Description
  - [IntrinioSDK::ETFAnalytics](docs/ETFAnalytics.md)
  - [IntrinioSDK::ETFHistoricalStats](docs/ETFHistoricalStats.md)
  - [IntrinioSDK::ETFHolding](docs/ETFHolding.md)
+ - [IntrinioSDK::ETFNavFlow](docs/ETFNavFlow.md)
+ - [IntrinioSDK::ETFNavFlowsAll](docs/ETFNavFlowsAll.md)
+ - [IntrinioSDK::ETFNavFlowsHistorical](docs/ETFNavFlowsHistorical.md)
  - [IntrinioSDK::ETFStats](docs/ETFStats.md)
  - [IntrinioSDK::ETFSummary](docs/ETFSummary.md)
+ - [IntrinioSDK::EarningsDateEstimate](docs/EarningsDateEstimate.md)
+ - [IntrinioSDK::EarningsDateEstimateConfidenceIntervals](docs/EarningsDateEstimateConfidenceIntervals.md)
  - [IntrinioSDK::EarningsRecord](docs/EarningsRecord.md)
  - [IntrinioSDK::EaseOfMovementTechnicalValue](docs/EaseOfMovementTechnicalValue.md)
  - [IntrinioSDK::EconomicIndex](docs/EconomicIndex.md)
@@ -666,4 +678,6 @@ Class | Method | HTTP request | Description
  - [IntrinioSDK::ZacksSalesSurprise](docs/ZacksSalesSurprise.md)
  - [IntrinioSDK::ZacksSalesSurpriseSummary](docs/ZacksSalesSurpriseSummary.md)
  - [IntrinioSDK::ZacksTargetPriceConsensus](docs/ZacksTargetPriceConsensus.md)
+ - [IntrinioSDK::ETFNavFlows](docs/ETFNavFlows.md)
+ - [IntrinioSDK::EarningsDateEstimateWithCompany](docs/EarningsDateEstimateWithCompany.md)
 

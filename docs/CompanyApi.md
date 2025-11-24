@@ -4,6 +4,8 @@ All URIs are relative to *https://api-v2.intrinio.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**all_expected_earnings_dates**](CompanyApi.md#all_expected_earnings_dates) | **GET** /companies/upcoming_earnings | All Expected Earnings Dates
+[**expected_earnings_dates_by_company**](CompanyApi.md#expected_earnings_dates_by_company) | **GET** /companies/{identifier}/upcoming_earnings | Expected Earnings Dates by Company
 [**get_all_companies**](CompanyApi.md#get_all_companies) | **GET** /companies | All Companies
 [**get_all_companies_daily_metrics**](CompanyApi.md#get_all_companies_daily_metrics) | **GET** /companies/daily_metrics | All Companies daily metrics
 [**get_all_company_news**](CompanyApi.md#get_all_company_news) | **GET** /companies/news | All News
@@ -27,6 +29,198 @@ Method | HTTP request | Description
 [**search_companies**](CompanyApi.md#search_companies) | **GET** /companies/search | Search Companies
 [**shares_outstanding_by_company**](CompanyApi.md#shares_outstanding_by_company) | **GET** /companies/{identifier}/shares_outstanding | Shares Outstanding by Company
 
+
+
+[//]: # (START_OPERATION)
+
+[//]: # (CLASS:IntrinioSDK::CompanyApi)
+
+[//]: # (METHOD:all_expected_earnings_dates)
+
+[//]: # (RETURN_TYPE:IntrinioSDK::ApiResponseAllExpectedEarningsDates)
+
+[//]: # (RETURN_TYPE_KIND:object)
+
+[//]: # (RETURN_TYPE_DOC:ApiResponseAllExpectedEarningsDates.md)
+
+[//]: # (OPERATION:all_expected_earnings_dates_v2)
+
+[//]: # (ENDPOINT:/companies/upcoming_earnings)
+
+[//]: # (DOCUMENT_LINK:CompanyApi.md#all_expected_earnings_dates)
+
+# **all_expected_earnings_dates**
+
+[**View Intrinio API Documentation**](https://docs.intrinio.com/documentation/r/all_expected_earnings_dates_v2)
+
+[//]: # (START_OVERVIEW)
+
+> ApiResponseAllExpectedEarningsDates all_expected_earnings_dates(opts)
+
+#### All Expected Earnings Dates
+
+
+Returns expected earnings announcement dates for all companies, optionally filtered by tickers. Results are always sorted by expected date ascending and include company identification.
+
+[//]: # (END_OVERVIEW)
+
+### Example
+
+[//]: # (START_CODE_EXAMPLE)
+```r
+# Setup client
+client <- IntrinioSDK::ApiClient$new()
+
+# Configure API key authorization: ApiKeyAuth
+client$configuration$apiKey <- "YOUR_API_KEY"
+
+#Configure retries
+client$configuration$allowRetries <- TRUE
+
+# Setup API with client
+CompanyApi <- IntrinioSDK::CompanyApi$new(client)
+
+# Optional params
+opts <- list(
+  tickers = NULL,
+  fiscal_year = NULL,
+  fiscal_period = NULL,
+  expected_date_after = as.Date("today"),
+  expected_date_before = NULL,
+  page_size = 100,
+  next_page = NULL
+)
+
+response <- CompanyApi$all_expected_earnings_dates(opts)
+
+print(response)
+print(response$content)
+```
+
+[//]: # (END_CODE_EXAMPLE)
+
+[//]: # (START_DEFINITION)
+
+### Parameters
+
+[//]: # (START_PARAMETERS)
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tickers** | Character| Comma-delimited list of tickers to filter results | [optional]  &nbsp;
+ **fiscal_year** | Integer| Filter by fiscal year | [optional]  &nbsp;
+ **fiscal_period** | Character| Filter by fiscal period (Q1, Q2, Q3, FY) | [optional]  &nbsp;
+ **expected_date_after** | Date| Returns expected dates on or after this date. Defaults to today if not provided. | [optional] [default to today] &nbsp;
+ **expected_date_before** | Date| Returns expected dates before this date. | [optional]  &nbsp;
+ **page_size** | Integer| The number of results to return | [optional] [default to 100] &nbsp;
+ **next_page** | Character| Gets the next page of data from a previous API call | [optional]  &nbsp;
+<br/>
+
+[//]: # (END_PARAMETERS)
+
+### Return type
+
+[**ApiResponseAllExpectedEarningsDates**](ApiResponseAllExpectedEarningsDates.md)
+
+[//]: # (END_OPERATION)
+
+
+[//]: # (START_OPERATION)
+
+[//]: # (CLASS:IntrinioSDK::CompanyApi)
+
+[//]: # (METHOD:expected_earnings_dates_by_company)
+
+[//]: # (RETURN_TYPE:IntrinioSDK::ApiResponseCompanyExpectedEarningsDates)
+
+[//]: # (RETURN_TYPE_KIND:object)
+
+[//]: # (RETURN_TYPE_DOC:ApiResponseCompanyExpectedEarningsDates.md)
+
+[//]: # (OPERATION:expected_earnings_dates_by_company_v2)
+
+[//]: # (ENDPOINT:/companies/{identifier}/upcoming_earnings)
+
+[//]: # (DOCUMENT_LINK:CompanyApi.md#expected_earnings_dates_by_company)
+
+# **expected_earnings_dates_by_company**
+
+[**View Intrinio API Documentation**](https://docs.intrinio.com/documentation/r/expected_earnings_dates_by_company_v2)
+
+[//]: # (START_OVERVIEW)
+
+> ApiResponseCompanyExpectedEarningsDates expected_earnings_dates_by_company(identifier, opts)
+
+#### Expected Earnings Dates by Company
+
+
+Returns expected earnings announcement dates for a company's fiscal periods with confidence intervals and historical filing date ranges.
+
+[//]: # (END_OVERVIEW)
+
+### Example
+
+[//]: # (START_CODE_EXAMPLE)
+```r
+# Setup client
+client <- IntrinioSDK::ApiClient$new()
+
+# Configure API key authorization: ApiKeyAuth
+client$configuration$apiKey <- "YOUR_API_KEY"
+
+#Configure retries
+client$configuration$allowRetries <- TRUE
+
+# Setup API with client
+CompanyApi <- IntrinioSDK::CompanyApi$new(client)
+
+# Required params
+identifier <- "AAPL"
+
+# Optional params
+opts <- list(
+  fiscal_year = NULL,
+  fiscal_period = NULL,
+  expected_date_after = as.Date("today"),
+  expected_date_before = NULL,
+  page_size = 100,
+  next_page = NULL
+)
+
+response <- CompanyApi$expected_earnings_dates_by_company(identifier, opts)
+
+print(response)
+print(response$content)
+```
+
+[//]: # (END_CODE_EXAMPLE)
+
+[//]: # (START_DEFINITION)
+
+### Parameters
+
+[//]: # (START_PARAMETERS)
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **identifier** | Character| A Company identifier (Ticker, CIK, LEI, Intrinio ID) |  &nbsp;
+ **fiscal_year** | Integer| Filter by fiscal year | [optional]  &nbsp;
+ **fiscal_period** | Character| Filter by fiscal period (Q1, Q2, Q3, FY) | [optional]  &nbsp;
+ **expected_date_after** | Date| Returns expected dates on or after this date. Defaults to today if not provided. | [optional] [default to today] &nbsp;
+ **expected_date_before** | Date| Returns expected dates before this date. | [optional]  &nbsp;
+ **page_size** | Integer| The number of results to return | [optional] [default to 100] &nbsp;
+ **next_page** | Character| Gets the next page of data from a previous API call | [optional]  &nbsp;
+<br/>
+
+[//]: # (END_PARAMETERS)
+
+### Return type
+
+[**ApiResponseCompanyExpectedEarningsDates**](ApiResponseCompanyExpectedEarningsDates.md)
+
+[//]: # (END_OPERATION)
 
 
 [//]: # (START_OPERATION)
@@ -639,8 +833,8 @@ client$configuration$allowRetries <- TRUE
 CompanyApi <- IntrinioSDK::CompanyApi$new(client)
 
 # Required params
-identifier <- "AAPL"
-tag <- "marketcap"
+identifier <- "$$v2_company_data_point_identifier_default$$"
+tag <- "$$v2_company_data_point_item_number_default$$"
 
 response <- CompanyApi$get_company_data_point_number(identifier, tag)
 
@@ -659,8 +853,8 @@ print(response$content)
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **identifier** | Character| A Company identifier (Ticker, CIK, LEI, Intrinio ID) |  &nbsp;
- **tag** | Character| An Intrinio data tag ID or code (&lt;a href&#x3D;&#39;https://data.intrinio.com/data-tags&#39;&gt;reference&lt;/a&gt;) |  &nbsp;
+ **identifier** | Character| $$v2_company_data_point_identifier_description$$ |  &nbsp;
+ **tag** | Character| $$v2_company_data_point_item_description$$ |  &nbsp;
 <br/>
 
 [//]: # (END_PARAMETERS)
@@ -722,8 +916,8 @@ client$configuration$allowRetries <- TRUE
 CompanyApi <- IntrinioSDK::CompanyApi$new(client)
 
 # Required params
-identifier <- "AAPL"
-tag <- "ceo"
+identifier <- "$$v2_company_data_point_identifier_default$$"
+tag <- "$$v2_company_data_point_item_text_default$$"
 
 response <- CompanyApi$get_company_data_point_text(identifier, tag)
 
@@ -742,8 +936,8 @@ print(response$content)
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **identifier** | Character| A Company identifier (Ticker, CIK, LEI, Intrinio ID) |  &nbsp;
- **tag** | Character| An Intrinio data tag ID or code (&lt;a href&#x3D;&#39;https://data.intrinio.com/data-tags&#39;&gt;reference&lt;/a&gt;) |  &nbsp;
+ **identifier** | Character| $$v2_company_data_point_identifier_description$$ |  &nbsp;
+ **tag** | Character| $$v2_company_data_point_item_description$$ |  &nbsp;
 <br/>
 
 [//]: # (END_PARAMETERS)
@@ -994,7 +1188,7 @@ Name | Type | Description  | Notes
 #### Historical Data for Company
 
 
-Returns historical values for the given `tag` and the Company with the given `identifier`
+$$v2_company_historical_data_description$$
 
 [//]: # (END_OVERVIEW)
 
@@ -1015,8 +1209,8 @@ client$configuration$allowRetries <- TRUE
 CompanyApi <- IntrinioSDK::CompanyApi$new(client)
 
 # Required params
-identifier <- "AAPL"
-tag <- "marketcap"
+identifier <- "$$v2_company_historical_data_identifier_default$$"
+tag <- "$$v2_company_historical_data_item_default$$"
 
 # Optional params
 opts <- list(
@@ -1046,8 +1240,8 @@ print(response$content)
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **identifier** | Character| A Company identifier (Ticker, CIK, LEI, Intrinio ID) |  &nbsp;
- **tag** | Character| An Intrinio data tag ID or code (&lt;a href&#x3D;&#39;https://data.intrinio.com/data-tags&#39;&gt;reference&lt;/a&gt;) |  &nbsp;
+ **identifier** | Character| $$v2_company_historical_data_identifier_description$$ |  &nbsp;
+ **tag** | Character| $$v2_company_historical_data_item_description$$ |  &nbsp;
  **frequency** | Character| Return historical data in the given frequency | [optional] [default to daily] &nbsp;
  **type** | Character| Return historical data for given fiscal period type | [optional]  &nbsp;
  **start_date** | Date| Return historical data on or after this date | [optional]  &nbsp;
