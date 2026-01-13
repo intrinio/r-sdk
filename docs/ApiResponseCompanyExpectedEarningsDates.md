@@ -10,7 +10,7 @@
 
 Name | Type | Description
 ------------ | ------------- | -------------
-**expected_earnings_dates** | [**List of EarningsDateEstimate**](EarningsDateEstimate.md) |  &nbsp;
+**expected_earnings_dates** | [**List of EarningsDateEstimate**](EarningsDateEstimate.md) | Expected earnings dates. &nbsp;
 **expected_earnings_dates_data_frame** | Data Frame | Data frame representation of expected_earnings_dates
 **company** | [**CompanySummary**](CompanySummary.md) |  &nbsp;
 **next_page** | **Character** | The token required to request the next page of the data. If null, no further data is available. &nbsp;
