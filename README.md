@@ -355,8 +355,8 @@ Class | Method | HTTP request | Description
 
  - [IntrinioSDK::AccountCurrentUsage](docs/AccountCurrentUsage.md)
  - [IntrinioSDK::AccumulationDistributionIndexTechnicalValue](docs/AccumulationDistributionIndexTechnicalValue.md)
- - [IntrinioSDK::ApiResponseAccountCurrentUsages](docs/ApiResponseAccountCurrentUsages.md)
- - [IntrinioSDK::ApiResponseAccountCurrentUsagesAccount](docs/ApiResponseAccountCurrentUsagesAccount.md)
+ - [IntrinioSDK::ApiResponseAccountUsages](docs/ApiResponseAccountUsages.md)
+ - [IntrinioSDK::ApiResponseAccountUsagesAccount](docs/ApiResponseAccountUsagesAccount.md)
  - [IntrinioSDK::ApiResponseAllExpectedEarningsDates](docs/ApiResponseAllExpectedEarningsDates.md)
  - [IntrinioSDK::ApiResponseBulkDownloadLinks](docs/ApiResponseBulkDownloadLinks.md)
  - [IntrinioSDK::ApiResponseCompanies](docs/ApiResponseCompanies.md)

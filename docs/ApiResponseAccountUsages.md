@@ -1,6 +1,6 @@
-# ApiResponseAccountCurrentUsages
+# ApiResponseAccountUsages
 
-[//]: # (CLASS:IntrinioSDK::ApiResponseAccountCurrentUsages)
+[//]: # (CLASS:IntrinioSDK::ApiResponseAccountUsages)
 
 [//]: # (KIND:object)
 
@@ -10,9 +10,9 @@
 
 Name | Type | Description
 ------------ | ------------- | -------------
-**usage** | [**List of AccountCurrentUsage**](AccountCurrentUsage.md) |  &nbsp;
+**usage** | [**List of AccountCurrentUsage**](AccountCurrentUsage.md) | The usages on the account. &nbsp;
 **usage_data_frame** | Data Frame | Data frame representation of usage
-**account** | [**ApiResponseAccountCurrentUsagesAccount**](ApiResponseAccountCurrentUsages_account.md) |  &nbsp;
+**account** | [**ApiResponseAccountUsagesAccount**](ApiResponseAccountUsages_account.md) |  &nbsp;
 
 [//]: # (END_DEFINITION)
 
@@ -20,7 +20,7 @@ Name | Type | Description
 [//]: # (CONTAINED_CLASS:IntrinioSDK::AccountCurrentUsage)
 
 
-[//]: # (CONTAINED_CLASS:IntrinioSDK::ApiResponseAccountCurrentUsages_account)
+[//]: # (CONTAINED_CLASS:IntrinioSDK::ApiResponseAccountUsages_account)
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

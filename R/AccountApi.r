@@ -50,16 +50,16 @@ AccountApi <- R6::R6Class(
       if (httr::status_code(resp) >= 200 && httr::status_code(resp) <= 299) {
         result <- httr::content(resp, "text", encoding = "UTF-8")
 
-        if ("ApiResponseAccountCurrentUsages" == "Numeric") {
+        if ("ApiResponseAccountUsages" == "Numeric") {
           returnObject <- as.numeric(jsonlite::fromJSON(result))
-        } else if ("ApiResponseAccountCurrentUsages" == "Integer") {
+        } else if ("ApiResponseAccountUsages" == "Integer") {
           returnObject <- as.integer(jsonlite::fromJSON(result))
-        } else if ("ApiResponseAccountCurrentUsages" == "Character") {
+        } else if ("ApiResponseAccountUsages" == "Character") {
           returnObject <- gsub("\\\"", "", result)
-        } else if ("ApiResponseAccountCurrentUsages" == "Logical") {
+        } else if ("ApiResponseAccountUsages" == "Logical") {
           returnObject <- as.logical(jsonlite::fromJSON(result))
         } else {
-          returnObject <- ApiResponseAccountCurrentUsages$new()
+          returnObject <- ApiResponseAccountUsages$new()
           returnObject$fromJSONString(result)
         }
 

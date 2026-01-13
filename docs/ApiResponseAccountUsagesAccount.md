@@ -1,6 +1,6 @@
-# ApiResponseAccountCurrentUsagesAccount
+# ApiResponseAccountUsagesAccount
 
-[//]: # (CLASS:IntrinioSDK::ApiResponseAccountCurrentUsagesAccount)
+[//]: # (CLASS:IntrinioSDK::ApiResponseAccountUsagesAccount)
 
 [//]: # (KIND:object)
 

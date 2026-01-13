@@ -3,8 +3,8 @@
 
 export(AccountCurrentUsage)
 export(AccumulationDistributionIndexTechnicalValue)
-export(ApiResponseAccountCurrentUsages)
-export(ApiResponseAccountCurrentUsagesAccount)
+export(ApiResponseAccountUsages)
+export(ApiResponseAccountUsagesAccount)
 export(ApiResponseAllExpectedEarningsDates)
 export(ApiResponseBulkDownloadLinks)
 export(ApiResponseCompanies)
