@@ -547,7 +547,6 @@ Class | Method | HTTP request | Description
  - [IntrinioSDK::ETFSummary](docs/ETFSummary.md)
  - [IntrinioSDK::EarningsDateEstimate](docs/EarningsDateEstimate.md)
  - [IntrinioSDK::EarningsDateEstimateConfidenceIntervals](docs/EarningsDateEstimateConfidenceIntervals.md)
- - [IntrinioSDK::EarningsDateEstimateWithCompany](docs/EarningsDateEstimateWithCompany.md)
  - [IntrinioSDK::EarningsRecord](docs/EarningsRecord.md)
  - [IntrinioSDK::EaseOfMovementTechnicalValue](docs/EaseOfMovementTechnicalValue.md)
  - [IntrinioSDK::EconomicIndex](docs/EconomicIndex.md)
@@ -684,4 +683,5 @@ Class | Method | HTTP request | Description
  - [IntrinioSDK::ZacksSalesSurpriseSummary](docs/ZacksSalesSurpriseSummary.md)
  - [IntrinioSDK::ZacksTargetPriceConsensus](docs/ZacksTargetPriceConsensus.md)
  - [IntrinioSDK::ETFNavFlows](docs/ETFNavFlows.md)
+ - [IntrinioSDK::EarningsDateEstimateWithCompany](docs/EarningsDateEstimateWithCompany.md)
 

@@ -9,8 +9,6 @@
 
 #' EarningsDateEstimateWithCompany Class
 #'
-#' @field company_id 
-#' @field ticker 
 #' @field fiscal_year 
 #' @field fiscal_period 
 #' @field expected_date 
@@ -18,6 +16,8 @@
 #' @field historically_earliest 
 #' @field historically_latest 
 #' @field confidence_intervals 
+#' @field company_id 
+#' @field ticker 
 #'
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
@@ -25,8 +25,6 @@
 EarningsDateEstimateWithCompany <- R6::R6Class(
   'EarningsDateEstimateWithCompany',
   public = list(
-    `company_id` = NA,
-    `ticker` = NA,
     `fiscal_year` = NA,
     `fiscal_period` = NA,
     `expected_date` = NA,
@@ -34,13 +32,9 @@ EarningsDateEstimateWithCompany <- R6::R6Class(
     `historically_earliest` = NA,
     `historically_latest` = NA,
     `confidence_intervals` = NA,
-    initialize = function(`company_id`, `ticker`, `fiscal_year`, `fiscal_period`, `expected_date`, `expected_8k_at`, `historically_earliest`, `historically_latest`, `confidence_intervals`){
-      if (!missing(`company_id`)) {
-        self$`company_id` <- `company_id`
-      }
-      if (!missing(`ticker`)) {
-        self$`ticker` <- `ticker`
-      }
+    `company_id` = NA,
+    `ticker` = NA,
+    initialize = function(`fiscal_year`, `fiscal_period`, `expected_date`, `expected_8k_at`, `historically_earliest`, `historically_latest`, `confidence_intervals`, `company_id`, `ticker`){
       if (!missing(`fiscal_year`)) {
         self$`fiscal_year` <- `fiscal_year`
       }
@@ -62,25 +56,15 @@ EarningsDateEstimateWithCompany <- R6::R6Class(
       if (!missing(`confidence_intervals`)) {
         self$`confidence_intervals` <- `confidence_intervals`
       }
+      if (!missing(`company_id`)) {
+        self$`company_id` <- `company_id`
+      }
+      if (!missing(`ticker`)) {
+        self$`ticker` <- `ticker`
+      }
     },
     toJSON = function() {
       EarningsDateEstimateWithCompanyObject <- list()
-      if (!is.null(self$`company_id`)) {
-        # If the object is an empty list or a list of R6 Objects
-        if (is.list(self$`company_id`) && ((length(self$`company_id`) == 0) || ((length(self$`company_id`) != 0 && R6::is.R6(self$`company_id`[[1]]))))) {
-          EarningsDateEstimateWithCompanyObject[['company_id']] <- lapply(self$`company_id`, function(x) x$toJSON())
-        } else {
-          EarningsDateEstimateWithCompanyObject[['company_id']] <- jsonlite::toJSON(self$`company_id`, auto_unbox = TRUE)
-        }
-      }
-      if (!is.null(self$`ticker`)) {
-        # If the object is an empty list or a list of R6 Objects
-        if (is.list(self$`ticker`) && ((length(self$`ticker`) == 0) || ((length(self$`ticker`) != 0 && R6::is.R6(self$`ticker`[[1]]))))) {
-          EarningsDateEstimateWithCompanyObject[['ticker']] <- lapply(self$`ticker`, function(x) x$toJSON())
-        } else {
-          EarningsDateEstimateWithCompanyObject[['ticker']] <- jsonlite::toJSON(self$`ticker`, auto_unbox = TRUE)
-        }
-      }
       if (!is.null(self$`fiscal_year`)) {
         # If the object is an empty list or a list of R6 Objects
         if (is.list(self$`fiscal_year`) && ((length(self$`fiscal_year`) == 0) || ((length(self$`fiscal_year`) != 0 && R6::is.R6(self$`fiscal_year`[[1]]))))) {
@@ -137,17 +121,27 @@ EarningsDateEstimateWithCompany <- R6::R6Class(
           EarningsDateEstimateWithCompanyObject[['confidence_intervals']] <- jsonlite::toJSON(self$`confidence_intervals`, auto_unbox = TRUE)
         }
       }
+      if (!is.null(self$`company_id`)) {
+        # If the object is an empty list or a list of R6 Objects
+        if (is.list(self$`company_id`) && ((length(self$`company_id`) == 0) || ((length(self$`company_id`) != 0 && R6::is.R6(self$`company_id`[[1]]))))) {
+          EarningsDateEstimateWithCompanyObject[['company_id']] <- lapply(self$`company_id`, function(x) x$toJSON())
+        } else {
+          EarningsDateEstimateWithCompanyObject[['company_id']] <- jsonlite::toJSON(self$`company_id`, auto_unbox = TRUE)
+        }
+      }
+      if (!is.null(self$`ticker`)) {
+        # If the object is an empty list or a list of R6 Objects
+        if (is.list(self$`ticker`) && ((length(self$`ticker`) == 0) || ((length(self$`ticker`) != 0 && R6::is.R6(self$`ticker`[[1]]))))) {
+          EarningsDateEstimateWithCompanyObject[['ticker']] <- lapply(self$`ticker`, function(x) x$toJSON())
+        } else {
+          EarningsDateEstimateWithCompanyObject[['ticker']] <- jsonlite::toJSON(self$`ticker`, auto_unbox = TRUE)
+        }
+      }
 
       EarningsDateEstimateWithCompanyObject
     },
     fromJSON = function(EarningsDateEstimateWithCompanyJson) {
       EarningsDateEstimateWithCompanyObject <- jsonlite::fromJSON(EarningsDateEstimateWithCompanyJson)
-      if (!is.null(EarningsDateEstimateWithCompanyObject$`company_id`)) {
-        self$`company_id` <- EarningsDateEstimateWithCompanyObject$`company_id`
-      }
-      if (!is.null(EarningsDateEstimateWithCompanyObject$`ticker`)) {
-        self$`ticker` <- EarningsDateEstimateWithCompanyObject$`ticker`
-      }
       if (!is.null(EarningsDateEstimateWithCompanyObject$`fiscal_year`)) {
         self$`fiscal_year` <- EarningsDateEstimateWithCompanyObject$`fiscal_year`
       }
@@ -169,6 +163,12 @@ EarningsDateEstimateWithCompany <- R6::R6Class(
       if (!is.null(EarningsDateEstimateWithCompanyObject$`confidence_intervals`)) {
         self$`confidence_intervals` <- EarningsDateEstimateWithCompanyObject$`confidence_intervals`
       }
+      if (!is.null(EarningsDateEstimateWithCompanyObject$`company_id`)) {
+        self$`company_id` <- EarningsDateEstimateWithCompanyObject$`company_id`
+      }
+      if (!is.null(EarningsDateEstimateWithCompanyObject$`ticker`)) {
+        self$`ticker` <- EarningsDateEstimateWithCompanyObject$`ticker`
+      }
     },
     toJSONString = function() {
       jsonlite::toJSON(self$toJSON(), auto_unbox = TRUE, pretty = TRUE)
@@ -178,20 +178,6 @@ EarningsDateEstimateWithCompany <- R6::R6Class(
       self$setFromList(EarningsDateEstimateWithCompanyObject)
     },
     setFromList = function(listObject) {
-      if (!is.null(listObject$`company_id`)) {
-        self$`company_id` <- listObject$`company_id`
-      }
-      else {
-        self$`company_id` <- NA 
-      }
-
-      if (!is.null(listObject$`ticker`)) {
-        self$`ticker` <- listObject$`ticker`
-      }
-      else {
-        self$`ticker` <- NA 
-      }
-
       if (!is.null(listObject$`fiscal_year`)) {
         self$`fiscal_year` <- listObject$`fiscal_year`
       }
@@ -258,11 +244,23 @@ EarningsDateEstimateWithCompany <- R6::R6Class(
       self$`confidence_intervals` <- EarningsDateEstimateConfidenceIntervals$new()
       self$`confidence_intervals`$setFromList(listObject$`confidence_intervals`)
 
+      if (!is.null(listObject$`company_id`)) {
+        self$`company_id` <- listObject$`company_id`
+      }
+      else {
+        self$`company_id` <- NA 
+      }
+
+      if (!is.null(listObject$`ticker`)) {
+        self$`ticker` <- listObject$`ticker`
+      }
+      else {
+        self$`ticker` <- NA 
+      }
+
     },
     getAsList = function() {
       listObject = list()
-      listObject[["company_id"]] <- self$`company_id`
-      listObject[["ticker"]] <- self$`ticker`
       listObject[["fiscal_year"]] <- self$`fiscal_year`
       listObject[["fiscal_period"]] <- self$`fiscal_period`
 
@@ -288,6 +286,8 @@ EarningsDateEstimateWithCompany <- R6::R6Class(
         listObject[[paste("confidence_intervals_",x, sep = "")]] <- self$`confidence_intervals`[[x]]
       }
         
+      listObject[["company_id"]] <- self$`company_id`
+      listObject[["ticker"]] <- self$`ticker`
       return(listObject)
     }
   )
