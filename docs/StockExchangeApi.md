@@ -158,7 +158,7 @@ client$configuration$allowRetries <- TRUE
 StockExchangeApi <- IntrinioSDK::StockExchangeApi$new(client)
 
 # Required params
-identifier <- "$$v2_mic_default$$"
+identifier <- "USCOMP"
 
 # Optional params
 opts <- list(
@@ -251,7 +251,7 @@ client$configuration$allowRetries <- TRUE
 StockExchangeApi <- IntrinioSDK::StockExchangeApi$new(client)
 
 # Required params
-identifier <- "$$v2_mic_default$$"
+identifier <- "USCOMP"
 
 response <- StockExchangeApi$get_stock_exchange_by_id(identifier)
 
@@ -332,7 +332,7 @@ client$configuration$allowRetries <- TRUE
 StockExchangeApi <- IntrinioSDK::StockExchangeApi$new(client)
 
 # Required params
-identifier <- "$$v2_mic_default$$"
+identifier <- "USCOMP"
 
 # Optional params
 opts <- list(
@@ -423,7 +423,7 @@ client$configuration$allowRetries <- TRUE
 StockExchangeApi <- IntrinioSDK::StockExchangeApi$new(client)
 
 # Required params
-identifier <- "$$v2_mic_default$$"
+identifier <- "USCOMP"
 
 # Optional params
 opts <- list(
@@ -514,7 +514,7 @@ client$configuration$allowRetries <- TRUE
 StockExchangeApi <- IntrinioSDK::StockExchangeApi$new(client)
 
 # Required params
-identifier <- "$$v2_mic_default$$"
+identifier <- "USCOMP"
 
 # Optional params
 opts <- list(
@@ -605,7 +605,7 @@ client$configuration$allowRetries <- TRUE
 StockExchangeApi <- IntrinioSDK::StockExchangeApi$new(client)
 
 # Required params
-identifier <- "$$v2_mic_default$$"
+identifier <- "USCOMP"
 
 # Optional params
 opts <- list(
@@ -696,7 +696,7 @@ client$configuration$allowRetries <- TRUE
 StockExchangeApi <- IntrinioSDK::StockExchangeApi$new(client)
 
 # Required params
-identifier <- "$$v2_mic_default$$"
+identifier <- "USCOMP"
 
 # Optional params
 opts <- list(
@@ -787,7 +787,7 @@ client$configuration$allowRetries <- TRUE
 StockExchangeApi <- IntrinioSDK::StockExchangeApi$new(client)
 
 # Required params
-identifier <- "$$v2_mic_default$$"
+identifier <- "USCOMP"
 
 # Optional params
 opts <- list(
@@ -886,7 +886,7 @@ client$configuration$allowRetries <- TRUE
 StockExchangeApi <- IntrinioSDK::StockExchangeApi$new(client)
 
 # Required params
-identifier <- "$$v2_mic_default$$"
+identifier <- "USCOMP"
 tickers <- ["AAPL,MSFT,NVDA"]
 
 # Optional params
@@ -977,7 +977,7 @@ client$configuration$allowRetries <- TRUE
 StockExchangeApi <- IntrinioSDK::StockExchangeApi$new(client)
 
 # Required params
-identifier <- "$$v2_mic_default$$"
+identifier <- "USCOMP"
 
 # Optional params
 opts <- list(
@@ -1074,7 +1074,7 @@ client$configuration$allowRetries <- TRUE
 StockExchangeApi <- IntrinioSDK::StockExchangeApi$new(client)
 
 # Required params
-identifier <- "$$v2_mic_default$$"
+identifier <- "USCOMP"
 
 # Optional params
 opts <- list(
