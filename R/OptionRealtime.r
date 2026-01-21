@@ -131,13 +131,13 @@ OptionRealtime <- R6::R6Class(
 
 
 
+
       if (!is.null(listObject$`expiration`)) {
-        self$`expiration` <- self$`expiration` <- as.Date(listObject$`expiration`, "%Y-%m-%d")
+        self$`expiration` <- as.POSIXct(listObject$`expiration`, tz = "GMT", "%Y-%m-%dT%H:%M:%OS")
       }
       else {
         self$`expiration` <- NA 
       }
-
 
 
 
@@ -162,8 +162,8 @@ OptionRealtime <- R6::R6Class(
       listObject[["code"]] <- self$`code`
       listObject[["ticker"]] <- self$`ticker`
 
-      listObject[["expiration"]] <- self$`expiration`
 
+      listObject[["expiration"]] <- self$`expiration`
 
 
         
