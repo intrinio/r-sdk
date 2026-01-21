@@ -12,6 +12,7 @@
 #' @field code 
 #' @field ticker 
 #' @field expiration 
+#' @field expiration_time 
 #' @field strike 
 #' @field type 
 #'
@@ -24,9 +25,10 @@ OptionRealtime <- R6::R6Class(
     `code` = NA,
     `ticker` = NA,
     `expiration` = NA,
+    `expiration_time` = NA,
     `strike` = NA,
     `type` = NA,
-    initialize = function(`code`, `ticker`, `expiration`, `strike`, `type`){
+    initialize = function(`code`, `ticker`, `expiration`, `expiration_time`, `strike`, `type`){
       if (!missing(`code`)) {
         self$`code` <- `code`
       }
@@ -35,6 +37,9 @@ OptionRealtime <- R6::R6Class(
       }
       if (!missing(`expiration`)) {
         self$`expiration` <- `expiration`
+      }
+      if (!missing(`expiration_time`)) {
+        self$`expiration_time` <- `expiration_time`
       }
       if (!missing(`strike`)) {
         self$`strike` <- `strike`
@@ -69,6 +74,14 @@ OptionRealtime <- R6::R6Class(
           OptionRealtimeObject[['expiration']] <- jsonlite::toJSON(self$`expiration`, auto_unbox = TRUE)
         }
       }
+      if (!is.null(self$`expiration_time`)) {
+        # If the object is an empty list or a list of R6 Objects
+        if (is.list(self$`expiration_time`) && ((length(self$`expiration_time`) == 0) || ((length(self$`expiration_time`) != 0 && R6::is.R6(self$`expiration_time`[[1]]))))) {
+          OptionRealtimeObject[['expiration_time']] <- lapply(self$`expiration_time`, function(x) x$toJSON())
+        } else {
+          OptionRealtimeObject[['expiration_time']] <- jsonlite::toJSON(self$`expiration_time`, auto_unbox = TRUE)
+        }
+      }
       if (!is.null(self$`strike`)) {
         # If the object is an empty list or a list of R6 Objects
         if (is.list(self$`strike`) && ((length(self$`strike`) == 0) || ((length(self$`strike`) != 0 && R6::is.R6(self$`strike`[[1]]))))) {
@@ -98,6 +111,9 @@ OptionRealtime <- R6::R6Class(
       }
       if (!is.null(OptionRealtimeObject$`expiration`)) {
         self$`expiration` <- OptionRealtimeObject$`expiration`
+      }
+      if (!is.null(OptionRealtimeObject$`expiration_time`)) {
+        self$`expiration_time` <- OptionRealtimeObject$`expiration_time`
       }
       if (!is.null(OptionRealtimeObject$`strike`)) {
         self$`strike` <- OptionRealtimeObject$`strike`
@@ -131,12 +147,26 @@ OptionRealtime <- R6::R6Class(
 
 
 
-
       if (!is.null(listObject$`expiration`)) {
-        self$`expiration` <- as.POSIXct(listObject$`expiration`, tz = "GMT", "%Y-%m-%dT%H:%M:%OS")
+        self$`expiration` <- self$`expiration` <- as.Date(listObject$`expiration`, "%Y-%m-%d")
       }
       else {
         self$`expiration` <- NA 
+      }
+
+
+
+
+
+
+
+
+
+      if (!is.null(listObject$`expiration_time`)) {
+        self$`expiration_time` <- as.POSIXct(listObject$`expiration_time`, tz = "GMT", "%Y-%m-%dT%H:%M:%OS")
+      }
+      else {
+        self$`expiration_time` <- NA 
       }
 
 
@@ -162,8 +192,14 @@ OptionRealtime <- R6::R6Class(
       listObject[["code"]] <- self$`code`
       listObject[["ticker"]] <- self$`ticker`
 
-
       listObject[["expiration"]] <- self$`expiration`
+
+
+
+        
+
+
+      listObject[["expiration_time"]] <- self$`expiration_time`
 
 
         
