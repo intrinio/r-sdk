@@ -7,8 +7,8 @@ Welcome to the Intrinio API! Through our Financial Data Marketplace, we offer a 
 
 ## Overview
 
-- API version: 2.123.0
-- Package version: 1.44.0
+- API version: 2.124.0
+- Package version: 1.45.0
 
 The new Intrinio R SDK wraps all API v2 endpoints into an easy-to-use set of classes, methods, and response objects.
 
@@ -202,6 +202,7 @@ Class | Method | HTTP request | Description
 *IntrinioSDK::OptionsApi* | [**get_options_chain_realtime**](docs/OptionsApi.md#get_options_chain_realtime) | **GET** /options/chain/{symbol}/{expiration}/realtime | Options Chain Realtime
 *IntrinioSDK::OptionsApi* | [**get_options_expirations**](docs/OptionsApi.md#get_options_expirations) | **GET** /options/expirations/{symbol} | Options Expirations
 *IntrinioSDK::OptionsApi* | [**get_options_expirations_eod**](docs/OptionsApi.md#get_options_expirations_eod) | **GET** /options/expirations/{symbol}/eod | Options Expirations
+*IntrinioSDK::OptionsApi* | [**get_options_gainers**](docs/OptionsApi.md#get_options_gainers) | **GET** /options/gainers | Options Top Gainers
 *IntrinioSDK::OptionsApi* | [**get_options_greeks_by_contract**](docs/OptionsApi.md#get_options_greeks_by_contract) | **GET** /options/greeks/{contract}/realtime | Option Greeks & Derived Price by Contract
 *IntrinioSDK::OptionsApi* | [**get_options_greeks_by_ticker**](docs/OptionsApi.md#get_options_greeks_by_ticker) | **GET** /options/greeks/by_ticker/{identifier}/realtime | Options Realtime Greeks & Derived Price by Ticker
 *IntrinioSDK::OptionsApi* | [**get_options_implied_move_by_symbol**](docs/OptionsApi.md#get_options_implied_move_by_symbol) | **GET** /options/implied_move/{symbol}/{expiration_date} | Options Implied Move By Symbol
@@ -209,6 +210,7 @@ Class | Method | HTTP request | Description
 *IntrinioSDK::OptionsApi* | [**get_options_interval_movers**](docs/OptionsApi.md#get_options_interval_movers) | **GET** /options/interval/movers | Options Intervals Movers
 *IntrinioSDK::OptionsApi* | [**get_options_interval_movers_change**](docs/OptionsApi.md#get_options_interval_movers_change) | **GET** /options/interval/movers/change | Options Intervals Movers By Change
 *IntrinioSDK::OptionsApi* | [**get_options_interval_movers_volume**](docs/OptionsApi.md#get_options_interval_movers_volume) | **GET** /options/interval/movers/volume | Options Intervals Movers By Volume
+*IntrinioSDK::OptionsApi* | [**get_options_losers**](docs/OptionsApi.md#get_options_losers) | **GET** /options/losers | Options Top Losers
 *IntrinioSDK::OptionsApi* | [**get_options_prices**](docs/OptionsApi.md#get_options_prices) | **GET** /options/prices/{identifier} | Option Prices
 *IntrinioSDK::OptionsApi* | [**get_options_prices_batch_realtime**](docs/OptionsApi.md#get_options_prices_batch_realtime) | **POST** /options/prices/realtime/batch | Option Prices Batch Realtime
 *IntrinioSDK::OptionsApi* | [**get_options_prices_eod**](docs/OptionsApi.md#get_options_prices_eod) | **GET** /options/prices/{identifier}/eod | Option Prices EOD
@@ -406,6 +408,7 @@ Class | Method | HTTP request | Description
  - [IntrinioSDK::ApiResponseMunicipalities](docs/ApiResponseMunicipalities.md)
  - [IntrinioSDK::ApiResponseMunicipalitiyFinancials](docs/ApiResponseMunicipalitiyFinancials.md)
  - [IntrinioSDK::ApiResponseNews](docs/ApiResponseNews.md)
+ - [IntrinioSDK::ApiResponseOptionMovers](docs/ApiResponseOptionMovers.md)
  - [IntrinioSDK::ApiResponseOptionPrices](docs/ApiResponseOptionPrices.md)
  - [IntrinioSDK::ApiResponseOptions](docs/ApiResponseOptions.md)
  - [IntrinioSDK::ApiResponseOptionsAggregates](docs/ApiResponseOptionsAggregates.md)
@@ -595,6 +598,7 @@ Class | Method | HTTP request | Description
  - [IntrinioSDK::OptionIntervalMover](docs/OptionIntervalMover.md)
  - [IntrinioSDK::OptionIntervalsMoversResult](docs/OptionIntervalsMoversResult.md)
  - [IntrinioSDK::OptionIntervalsResult](docs/OptionIntervalsResult.md)
+ - [IntrinioSDK::OptionMover](docs/OptionMover.md)
  - [IntrinioSDK::OptionPrice](docs/OptionPrice.md)
  - [IntrinioSDK::OptionPriceBatchRealtime](docs/OptionPriceBatchRealtime.md)
  - [IntrinioSDK::OptionPriceEod](docs/OptionPriceEod.md)

@@ -17,6 +17,7 @@ Method | HTTP request | Description
 [**get_options_chain_realtime**](OptionsApi.md#get_options_chain_realtime) | **GET** /options/chain/{symbol}/{expiration}/realtime | Options Chain Realtime
 [**get_options_expirations**](OptionsApi.md#get_options_expirations) | **GET** /options/expirations/{symbol} | Options Expirations
 [**get_options_expirations_eod**](OptionsApi.md#get_options_expirations_eod) | **GET** /options/expirations/{symbol}/eod | Options Expirations
+[**get_options_gainers**](OptionsApi.md#get_options_gainers) | **GET** /options/gainers | Options Top Gainers
 [**get_options_greeks_by_contract**](OptionsApi.md#get_options_greeks_by_contract) | **GET** /options/greeks/{contract}/realtime | Option Greeks &amp; Derived Price by Contract
 [**get_options_greeks_by_ticker**](OptionsApi.md#get_options_greeks_by_ticker) | **GET** /options/greeks/by_ticker/{identifier}/realtime | Options Realtime Greeks &amp; Derived Price by Ticker
 [**get_options_implied_move_by_symbol**](OptionsApi.md#get_options_implied_move_by_symbol) | **GET** /options/implied_move/{symbol}/{expiration_date} | Options Implied Move By Symbol
@@ -24,6 +25,7 @@ Method | HTTP request | Description
 [**get_options_interval_movers**](OptionsApi.md#get_options_interval_movers) | **GET** /options/interval/movers | Options Intervals Movers
 [**get_options_interval_movers_change**](OptionsApi.md#get_options_interval_movers_change) | **GET** /options/interval/movers/change | Options Intervals Movers By Change
 [**get_options_interval_movers_volume**](OptionsApi.md#get_options_interval_movers_volume) | **GET** /options/interval/movers/volume | Options Intervals Movers By Volume
+[**get_options_losers**](OptionsApi.md#get_options_losers) | **GET** /options/losers | Options Top Losers
 [**get_options_prices**](OptionsApi.md#get_options_prices) | **GET** /options/prices/{identifier} | Option Prices
 [**get_options_prices_batch_realtime**](OptionsApi.md#get_options_prices_batch_realtime) | **POST** /options/prices/realtime/batch | Option Prices Batch Realtime
 [**get_options_prices_eod**](OptionsApi.md#get_options_prices_eod) | **GET** /options/prices/{identifier}/eod | Option Prices EOD
@@ -1310,6 +1312,93 @@ Name | Type | Description  | Notes
 
 [//]: # (CLASS:IntrinioSDK::OptionsApi)
 
+[//]: # (METHOD:get_options_gainers)
+
+[//]: # (RETURN_TYPE:IntrinioSDK::ApiResponseOptionMovers)
+
+[//]: # (RETURN_TYPE_KIND:object)
+
+[//]: # (RETURN_TYPE_DOC:ApiResponseOptionMovers.md)
+
+[//]: # (OPERATION:get_options_gainers_v2)
+
+[//]: # (ENDPOINT:/options/gainers)
+
+[//]: # (DOCUMENT_LINK:OptionsApi.md#get_options_gainers)
+
+# **get_options_gainers**
+
+[**View Intrinio API Documentation**](https://docs.intrinio.com/documentation/r/get_options_gainers_v2)
+
+[//]: # (START_OVERVIEW)
+
+> ApiResponseOptionMovers get_options_gainers(mode, opts)
+
+#### Options Top Gainers
+
+
+Returns a list of top gainers since last close.
+
+[//]: # (END_OVERVIEW)
+
+### Example
+
+[//]: # (START_CODE_EXAMPLE)
+```r
+# Setup client
+client <- IntrinioSDK::ApiClient$new()
+
+# Configure API key authorization: ApiKeyAuth
+client$configuration$apiKey <- "YOUR_API_KEY"
+
+#Configure retries
+client$configuration$allowRetries <- TRUE
+
+# Setup API with client
+OptionsApi <- IntrinioSDK::OptionsApi$new(client)
+
+# Required params
+mode <- NULL
+
+# Optional params
+opts <- list(
+  next_page = NULL
+)
+
+response <- OptionsApi$get_options_gainers(mode, opts)
+
+print(response)
+print(response$content)
+```
+
+[//]: # (END_CODE_EXAMPLE)
+
+[//]: # (START_DEFINITION)
+
+### Parameters
+
+[//]: # (START_PARAMETERS)
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **mode** | Character| Which metric to sort by - change, percent change, or volume. |  &nbsp;
+ **next_page** | Character| Gets the next page of data from a previous API call | [optional]  &nbsp;
+<br/>
+
+[//]: # (END_PARAMETERS)
+
+### Return type
+
+[**ApiResponseOptionMovers**](ApiResponseOptionMovers.md)
+
+[//]: # (END_OPERATION)
+
+
+[//]: # (START_OPERATION)
+
+[//]: # (CLASS:IntrinioSDK::OptionsApi)
+
 [//]: # (METHOD:get_options_greeks_by_contract)
 
 [//]: # (RETURN_TYPE:IntrinioSDK::ApiResponseOptionsGreekContractRealtime)
@@ -1941,6 +2030,93 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**OptionIntervalsMoversResult**](OptionIntervalsMoversResult.md)
+
+[//]: # (END_OPERATION)
+
+
+[//]: # (START_OPERATION)
+
+[//]: # (CLASS:IntrinioSDK::OptionsApi)
+
+[//]: # (METHOD:get_options_losers)
+
+[//]: # (RETURN_TYPE:IntrinioSDK::ApiResponseOptionMovers)
+
+[//]: # (RETURN_TYPE_KIND:object)
+
+[//]: # (RETURN_TYPE_DOC:ApiResponseOptionMovers.md)
+
+[//]: # (OPERATION:get_options_losers_v2)
+
+[//]: # (ENDPOINT:/options/losers)
+
+[//]: # (DOCUMENT_LINK:OptionsApi.md#get_options_losers)
+
+# **get_options_losers**
+
+[**View Intrinio API Documentation**](https://docs.intrinio.com/documentation/r/get_options_losers_v2)
+
+[//]: # (START_OVERVIEW)
+
+> ApiResponseOptionMovers get_options_losers(mode, opts)
+
+#### Options Top Losers
+
+
+Returns a list of top losers since last close.
+
+[//]: # (END_OVERVIEW)
+
+### Example
+
+[//]: # (START_CODE_EXAMPLE)
+```r
+# Setup client
+client <- IntrinioSDK::ApiClient$new()
+
+# Configure API key authorization: ApiKeyAuth
+client$configuration$apiKey <- "YOUR_API_KEY"
+
+#Configure retries
+client$configuration$allowRetries <- TRUE
+
+# Setup API with client
+OptionsApi <- IntrinioSDK::OptionsApi$new(client)
+
+# Required params
+mode <- NULL
+
+# Optional params
+opts <- list(
+  next_page = NULL
+)
+
+response <- OptionsApi$get_options_losers(mode, opts)
+
+print(response)
+print(response$content)
+```
+
+[//]: # (END_CODE_EXAMPLE)
+
+[//]: # (START_DEFINITION)
+
+### Parameters
+
+[//]: # (START_PARAMETERS)
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **mode** | Character| Which metric to sort by - change, percent change, or volume. |  &nbsp;
+ **next_page** | Character| Gets the next page of data from a previous API call | [optional]  &nbsp;
+<br/>
+
+[//]: # (END_PARAMETERS)
+
+### Return type
+
+[**ApiResponseOptionMovers**](ApiResponseOptionMovers.md)
 
 [//]: # (END_OPERATION)
 
