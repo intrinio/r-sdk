@@ -7,8 +7,8 @@ Welcome to the Intrinio API! Through our Financial Data Marketplace, we offer a 
 
 ## Overview
 
-- API version: 2.124.0
-- Package version: 1.45.0
+- API version: 2.127.0
+- Package version: 2.0.0
 
 The new Intrinio R SDK wraps all API v2 endpoints into an easy-to-use set of classes, methods, and response objects.
 
@@ -99,7 +99,6 @@ Class | Method | HTTP request | Description
 *IntrinioSDK::CompanyApi* | [**get_all_companies_daily_metrics**](docs/CompanyApi.md#get_all_companies_daily_metrics) | **GET** /companies/daily_metrics | All Companies daily metrics
 *IntrinioSDK::CompanyApi* | [**get_all_company_news**](docs/CompanyApi.md#get_all_company_news) | **GET** /companies/news | All News
 *IntrinioSDK::CompanyApi* | [**get_company**](docs/CompanyApi.md#get_company) | **GET** /companies/{identifier} | Lookup Company
-*IntrinioSDK::CompanyApi* | [**get_company_answers**](docs/CompanyApi.md#get_company_answers) | **GET** /companies/{identifier}/answers | Company Answers
 *IntrinioSDK::CompanyApi* | [**get_company_daily_metrics**](docs/CompanyApi.md#get_company_daily_metrics) | **GET** /companies/{identifier}/daily_metrics | Company metrics by Company
 *IntrinioSDK::CompanyApi* | [**get_company_data_point_number**](docs/CompanyApi.md#get_company_data_point_number) | **GET** /companies/{identifier}/data_point/{tag}/number | Data Point (Number) for Company
 *IntrinioSDK::CompanyApi* | [**get_company_data_point_text**](docs/CompanyApi.md#get_company_data_point_text) | **GET** /companies/{identifier}/data_point/{tag}/text | Data Point (Text) for Company
@@ -114,7 +113,6 @@ Class | Method | HTTP request | Description
 *IntrinioSDK::CompanyApi* | [**insider_transaction_filings_by_company**](docs/CompanyApi.md#insider_transaction_filings_by_company) | **GET** /companies/{identifier}/insider_transaction_filings | Insider Transaction Filings by Company
 *IntrinioSDK::CompanyApi* | [**latest_insider_transaction_filing_by_company**](docs/CompanyApi.md#latest_insider_transaction_filing_by_company) | **GET** /companies/{identifier}/insider_transaction_filings/latest | Latest Insider Transaction Filing by Company
 *IntrinioSDK::CompanyApi* | [**lookup_company_fundamental**](docs/CompanyApi.md#lookup_company_fundamental) | **GET** /companies/{identifier}/fundamentals/lookup/{statement_code}/{fiscal_year}/{fiscal_period} | Lookup Fundamental by Company
-*IntrinioSDK::CompanyApi* | [**recognize_company**](docs/CompanyApi.md#recognize_company) | **GET** /companies/recognize | Recognize Company
 *IntrinioSDK::CompanyApi* | [**search_companies**](docs/CompanyApi.md#search_companies) | **GET** /companies/search | Search Companies
 *IntrinioSDK::CompanyApi* | [**shares_outstanding_by_company**](docs/CompanyApi.md#shares_outstanding_by_company) | **GET** /companies/{identifier}/shares_outstanding | Shares Outstanding by Company
 *IntrinioSDK::DataPointApi* | [**get_data_point_number**](docs/DataPointApi.md#get_data_point_number) | **GET** /data_point/{identifier}/{tag}/number | Data Point (Number)
@@ -139,7 +137,6 @@ Class | Method | HTTP request | Description
 *IntrinioSDK::ETFsApi* | [**search_etfs**](docs/ETFsApi.md#search_etfs) | **GET** /etfs/search | Search ETFs
 *IntrinioSDK::FilingApi* | [**get_all_filings**](docs/FilingApi.md#get_all_filings) | **GET** /filings | All Filings
 *IntrinioSDK::FilingApi* | [**get_all_notes**](docs/FilingApi.md#get_all_notes) | **GET** /filings/notes | All Filing Notes
-*IntrinioSDK::FilingApi* | [**get_filing_answers**](docs/FilingApi.md#get_filing_answers) | **GET** /filings/{identifier}/answers | Filing Answers
 *IntrinioSDK::FilingApi* | [**get_filing_by_id**](docs/FilingApi.md#get_filing_by_id) | **GET** /filings/{id} | Lookup Filing
 *IntrinioSDK::FilingApi* | [**get_filing_fundamentals**](docs/FilingApi.md#get_filing_fundamentals) | **GET** /filings/{identifier}/fundamentals | All Fundamentals by Filing
 *IntrinioSDK::FilingApi* | [**get_filing_html**](docs/FilingApi.md#get_filing_html) | **GET** /filings/{identifier}/html | Filing Html
@@ -287,6 +284,10 @@ Class | Method | HTTP request | Description
 *IntrinioSDK::SecurityApi* | [**get_security_stock_prices**](docs/SecurityApi.md#get_security_stock_prices) | **GET** /securities/{identifier}/prices | Stock Prices by Security
 *IntrinioSDK::SecurityApi* | [**get_security_trades**](docs/SecurityApi.md#get_security_trades) | **GET** /securities/trades | Security Trades
 *IntrinioSDK::SecurityApi* | [**get_security_trades_by_symbol**](docs/SecurityApi.md#get_security_trades_by_symbol) | **GET** /securities/{identifier}/trades | Security Trades By Symbol
+*IntrinioSDK::SecurityApi* | [**get_security_trading_status**](docs/SecurityApi.md#get_security_trading_status) | **GET** /securities/{identifier}/trading_status | Security Trading Status By Security
+*IntrinioSDK::SecurityApi* | [**get_security_trading_status_quotes_only**](docs/SecurityApi.md#get_security_trading_status_quotes_only) | **GET** /securities/trading_status/quotes_only | Security Trading Status Quotes Only
+*IntrinioSDK::SecurityApi* | [**get_security_trading_status_stopped**](docs/SecurityApi.md#get_security_trading_status_stopped) | **GET** /securities/trading_status/stopped | Security Trading Status Stopped
+*IntrinioSDK::SecurityApi* | [**get_security_trading_status_trading**](docs/SecurityApi.md#get_security_trading_status_trading) | **GET** /securities/trading_status/trading | Security Trading Status Trading
 *IntrinioSDK::SecurityApi* | [**get_security_zacks_analyst_ratings**](docs/SecurityApi.md#get_security_zacks_analyst_ratings) | **GET** /securities/{identifier}/zacks/analyst_ratings | Zacks Analyst Ratings for Security
 *IntrinioSDK::SecurityApi* | [**get_security_zacks_analyst_ratings_snapshot**](docs/SecurityApi.md#get_security_zacks_analyst_ratings_snapshot) | **GET** /securities/{identifier}/zacks/analyst_ratings/snapshot | Zacks Analyst Ratings Snapshot
 *IntrinioSDK::SecurityApi* | [**get_security_zacks_eps_surprises**](docs/SecurityApi.md#get_security_zacks_eps_surprises) | **GET** /securities/{identifier}/zacks/eps_surprises | Zacks EPS Surprises for Security
@@ -363,7 +364,6 @@ Class | Method | HTTP request | Description
  - [IntrinioSDK::ApiResponseBulkDownloadLinks](docs/ApiResponseBulkDownloadLinks.md)
  - [IntrinioSDK::ApiResponseCompanies](docs/ApiResponseCompanies.md)
  - [IntrinioSDK::ApiResponseCompaniesSearch](docs/ApiResponseCompaniesSearch.md)
- - [IntrinioSDK::ApiResponseCompanyAnswers](docs/ApiResponseCompanyAnswers.md)
  - [IntrinioSDK::ApiResponseCompanyDailyMetrics](docs/ApiResponseCompanyDailyMetrics.md)
  - [IntrinioSDK::ApiResponseCompanyExpectedEarningsDates](docs/ApiResponseCompanyExpectedEarningsDates.md)
  - [IntrinioSDK::ApiResponseCompanyFilings](docs/ApiResponseCompanyFilings.md)
@@ -390,7 +390,6 @@ Class | Method | HTTP request | Description
  - [IntrinioSDK::ApiResponseEconomicIndicesSearch](docs/ApiResponseEconomicIndicesSearch.md)
  - [IntrinioSDK::ApiResponseEodIndexPrices](docs/ApiResponseEodIndexPrices.md)
  - [IntrinioSDK::ApiResponseEodIndexPricesAll](docs/ApiResponseEodIndexPricesAll.md)
- - [IntrinioSDK::ApiResponseFilingAnswers](docs/ApiResponseFilingAnswers.md)
  - [IntrinioSDK::ApiResponseFilingFundamentals](docs/ApiResponseFilingFundamentals.md)
  - [IntrinioSDK::ApiResponseFilingNotes](docs/ApiResponseFilingNotes.md)
  - [IntrinioSDK::ApiResponseFilingNotesSearch](docs/ApiResponseFilingNotesSearch.md)
@@ -472,6 +471,8 @@ Class | Method | HTTP request | Description
  - [IntrinioSDK::ApiResponseSecurityStochasticOscillator](docs/ApiResponseSecurityStochasticOscillator.md)
  - [IntrinioSDK::ApiResponseSecurityStockPriceAdjustments](docs/ApiResponseSecurityStockPriceAdjustments.md)
  - [IntrinioSDK::ApiResponseSecurityStockPrices](docs/ApiResponseSecurityStockPrices.md)
+ - [IntrinioSDK::ApiResponseSecurityTradingStatus](docs/ApiResponseSecurityTradingStatus.md)
+ - [IntrinioSDK::ApiResponseSecurityTradingStatuses](docs/ApiResponseSecurityTradingStatuses.md)
  - [IntrinioSDK::ApiResponseSecurityTripleExponentialAverage](docs/ApiResponseSecurityTripleExponentialAverage.md)
  - [IntrinioSDK::ApiResponseSecurityTrueStrengthIndex](docs/ApiResponseSecurityTrueStrengthIndex.md)
  - [IntrinioSDK::ApiResponseSecurityUltimateOscillator](docs/ApiResponseSecurityUltimateOscillator.md)
@@ -640,6 +641,7 @@ Class | Method | HTTP request | Description
  - [IntrinioSDK::SecuritySummary](docs/SecuritySummary.md)
  - [IntrinioSDK::SecurityTrades](docs/SecurityTrades.md)
  - [IntrinioSDK::SecurityTradesResult](docs/SecurityTradesResult.md)
+ - [IntrinioSDK::SecurityTradingStatusSummary](docs/SecurityTradingStatusSummary.md)
  - [IntrinioSDK::ShortInterest](docs/ShortInterest.md)
  - [IntrinioSDK::ShortInterestWithSecurity](docs/ShortInterestWithSecurity.md)
  - [IntrinioSDK::SimpleMovingAverageTechnicalValue](docs/SimpleMovingAverageTechnicalValue.md)
