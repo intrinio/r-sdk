@@ -972,7 +972,10 @@ opts <- list(
   strike_greater_than = NULL,
   strike_less_than = NULL,
   date = NULL,
-  include_related_symbols = FALSE
+  include_related_symbols = FALSE,
+  recalculate_stats = FALSE,
+  model = "black_scholes",
+  iv_mode = "iv_mode_example"
 )
 
 response <- OptionsApi$get_options_chain_eod(symbol, expiration, opts)
@@ -1000,6 +1003,9 @@ Name | Type | Description  | Notes
  **strike_less_than** | Numeric| The strike price of the option contract. This will return options contracts with strike prices less than this price. | [optional]  &nbsp;
  **date** | Date| The date to retrieve prices for | [optional]  &nbsp;
  **include_related_symbols** | Logical| Include related symbols that end in a 1 or 2 because of a corporate action. | [optional]  &nbsp;
+ **recalculate_stats** | Logical| Recalculate implied volatility and greeks on the fly using end-of-day underlying prices. | [optional] [default to FALSE] &nbsp;
+ **model** | Character| The options pricing model to use when recalculating stats. | [optional] [default to black_scholes] &nbsp;
+ **iv_mode** | Character| The implied volatility calculation mode to use when recalculating stats. | [optional]  &nbsp;
 <br/>
 
 [//]: # (END_PARAMETERS)
@@ -2368,7 +2374,10 @@ identifier <- "AAPL230616P00190000"
 opts <- list(
   next_page = NULL,
   start_date = NULL,
-  end_date = NULL
+  end_date = NULL,
+  recalculate_stats = FALSE,
+  model = "black_scholes",
+  iv_mode = "iv_mode_example"
 )
 
 response <- OptionsApi$get_options_prices_eod(identifier, opts)
@@ -2392,6 +2401,9 @@ Name | Type | Description  | Notes
  **next_page** | Character| Gets the next page of data from a previous API call | [optional]  &nbsp;
  **start_date** | Date| The start date to retrieve prices for | [optional]  &nbsp;
  **end_date** | Date| The end date to retrieve prices for | [optional]  &nbsp;
+ **recalculate_stats** | Logical| Recalculate implied volatility and greeks on the fly using end-of-day underlying prices. | [optional] [default to FALSE] &nbsp;
+ **model** | Character| The options pricing model to use when recalculating stats. | [optional] [default to black_scholes] &nbsp;
+ **iv_mode** | Character| The implied volatility calculation mode to use when recalculating stats. | [optional]  &nbsp;
 <br/>
 
 [//]: # (END_PARAMETERS)
@@ -2464,6 +2476,9 @@ opts <- list(
   strike_greater_than = NULL,
   strike_less_than = NULL,
   include_related_symbols = FALSE,
+  recalculate_stats = FALSE,
+  model = "black_scholes",
+  iv_mode = "iv_mode_example",
   next_page = NULL
 )
 
@@ -2492,6 +2507,9 @@ Name | Type | Description  | Notes
  **strike_greater_than** | Numeric| The strike price of the option contract. This will return options contracts with strike prices greater than this price. | [optional]  &nbsp;
  **strike_less_than** | Numeric| The strike price of the option contract. This will return options contracts with strike prices less than this price. | [optional]  &nbsp;
  **include_related_symbols** | Logical| Include related symbols that end in a 1 or 2 because of a corporate action. | [optional]  &nbsp;
+ **recalculate_stats** | Logical| Recalculate implied volatility and greeks on the fly using end-of-day underlying prices. | [optional] [default to FALSE] &nbsp;
+ **model** | Character| The options pricing model to use when recalculating stats. | [optional] [default to black_scholes] &nbsp;
+ **iv_mode** | Character| The implied volatility calculation mode to use when recalculating stats. | [optional]  &nbsp;
  **next_page** | Character| Gets the next page of data from a previous API call | [optional]  &nbsp;
 <br/>
 

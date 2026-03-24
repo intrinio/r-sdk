@@ -7,8 +7,8 @@ Welcome to the Intrinio API! Through our Financial Data Marketplace, we offer a 
 
 ## Overview
 
-- API version: 2.127.0
-- Package version: 2.0.0
+- API version: 2.129.0
+- Package version: 2.1.0
 
 The new Intrinio R SDK wraps all API v2 endpoints into an easy-to-use set of classes, methods, and response objects.
 
@@ -551,6 +551,7 @@ Class | Method | HTTP request | Description
  - [IntrinioSDK::ETFSummary](docs/ETFSummary.md)
  - [IntrinioSDK::EarningsDateEstimate](docs/EarningsDateEstimate.md)
  - [IntrinioSDK::EarningsDateEstimateConfidenceIntervals](docs/EarningsDateEstimateConfidenceIntervals.md)
+ - [IntrinioSDK::EarningsDateEstimateWithCompany](docs/EarningsDateEstimateWithCompany.md)
  - [IntrinioSDK::EarningsRecord](docs/EarningsRecord.md)
  - [IntrinioSDK::EaseOfMovementTechnicalValue](docs/EaseOfMovementTechnicalValue.md)
  - [IntrinioSDK::EconomicIndex](docs/EconomicIndex.md)
@@ -689,5 +690,4 @@ Class | Method | HTTP request | Description
  - [IntrinioSDK::ZacksSalesSurpriseSummary](docs/ZacksSalesSurpriseSummary.md)
  - [IntrinioSDK::ZacksTargetPriceConsensus](docs/ZacksTargetPriceConsensus.md)
  - [IntrinioSDK::ETFNavFlows](docs/ETFNavFlows.md)
- - [IntrinioSDK::EarningsDateEstimateWithCompany](docs/EarningsDateEstimateWithCompany.md)
 
