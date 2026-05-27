@@ -7,8 +7,8 @@ Welcome to the Intrinio API! Through our Financial Data Marketplace, we offer a 
 
 ## Overview
 
-- API version: 2.129.0
-- Package version: 2.1.0 
+- API version: 2.135.4
+- Package version: 2.2.0
 
 The new Intrinio R SDK wraps all API v2 endpoints into an easy-to-use set of classes, methods, and response objects.
 
@@ -91,7 +91,8 @@ A listing of classes and methods is also provided below:
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-*IntrinioSDK::AccountApi* | [**get_account_current_usage**](docs/AccountApi.md#get_account_current_usage) | **GET** /account | Account Current Usage
+*IntrinioSDK::AccountApi* | [**get_account_current_usage**](docs/AccountApi.md#get_account_current_usage) | **GET** /account/current_usage | Account Current Usage
+*IntrinioSDK::AccountApi* | [**get_account_websocket_statuses**](docs/AccountApi.md#get_account_websocket_statuses) | **GET** /account/websocket_statuses | Account Websocket Statuses
 *IntrinioSDK::BulkDownloadsApi* | [**get_bulk_download_links**](docs/BulkDownloadsApi.md#get_bulk_download_links) | **GET** /bulk_downloads/links | All Links
 *IntrinioSDK::CompanyApi* | [**all_expected_earnings_dates**](docs/CompanyApi.md#all_expected_earnings_dates) | **GET** /companies/upcoming_earnings | All Expected Earnings Dates
 *IntrinioSDK::CompanyApi* | [**expected_earnings_dates_by_company**](docs/CompanyApi.md#expected_earnings_dates_by_company) | **GET** /companies/{identifier}/upcoming_earnings | Expected Earnings Dates by Company
@@ -190,6 +191,8 @@ Class | Method | HTTP request | Description
 *IntrinioSDK::OptionsApi* | [**get_option_aggregates**](docs/OptionsApi.md#get_option_aggregates) | **GET** /options/aggregates | Total open interest and volume aggregated by ticker
 *IntrinioSDK::OptionsApi* | [**get_option_expirations_realtime**](docs/OptionsApi.md#get_option_expirations_realtime) | **GET** /options/expirations/{symbol}/realtime | Options Expirations
 *IntrinioSDK::OptionsApi* | [**get_option_strikes_realtime**](docs/OptionsApi.md#get_option_strikes_realtime) | **GET** /options/strikes/{symbol}/{strike}/realtime | Option Strikes Realtime
+*IntrinioSDK::OptionsApi* | [**get_option_surface**](docs/OptionsApi.md#get_option_surface) | **GET** /options/surface/{identifier} | Option Surface
+*IntrinioSDK::OptionsApi* | [**get_option_surface_0**](docs/OptionsApi.md#get_option_surface_0) | **GET** /options/surface/{identifier}/interpolate_iv | Option Surface
 *IntrinioSDK::OptionsApi* | [**get_option_trades**](docs/OptionsApi.md#get_option_trades) | **GET** /options/trades | Option Trades
 *IntrinioSDK::OptionsApi* | [**get_option_trades_by_contract**](docs/OptionsApi.md#get_option_trades_by_contract) | **GET** /options/{identifier}/trades | Option Trades By Contract
 *IntrinioSDK::OptionsApi* | [**get_options**](docs/OptionsApi.md#get_options) | **GET** /options/{symbol} | Options
@@ -202,7 +205,8 @@ Class | Method | HTTP request | Description
 *IntrinioSDK::OptionsApi* | [**get_options_gainers**](docs/OptionsApi.md#get_options_gainers) | **GET** /options/gainers | Options Top Gainers
 *IntrinioSDK::OptionsApi* | [**get_options_greeks_by_contract**](docs/OptionsApi.md#get_options_greeks_by_contract) | **GET** /options/greeks/{contract}/realtime | Option Greeks & Derived Price by Contract
 *IntrinioSDK::OptionsApi* | [**get_options_greeks_by_ticker**](docs/OptionsApi.md#get_options_greeks_by_ticker) | **GET** /options/greeks/by_ticker/{identifier}/realtime | Options Realtime Greeks & Derived Price by Ticker
-*IntrinioSDK::OptionsApi* | [**get_options_implied_move_by_symbol**](docs/OptionsApi.md#get_options_implied_move_by_symbol) | **GET** /options/implied_move/{symbol}/{expiration_date} | Options Implied Move By Symbol
+*IntrinioSDK::OptionsApi* | [**get_options_implied_move_by_symbol**](docs/OptionsApi.md#get_options_implied_move_by_symbol) | **GET** /options/implied_move/{symbol}/{expiration_date} | Options Implied Move (Expected) Realtime
+*IntrinioSDK::OptionsApi* | [**get_options_implied_move_historical_by_symbol**](docs/OptionsApi.md#get_options_implied_move_historical_by_symbol) | **GET** /options/implied_move/{symbol}/{expiration_date}/historical/{as_of_date} | Options Implied Move (Expected) Historical
 *IntrinioSDK::OptionsApi* | [**get_options_interval_by_contract**](docs/OptionsApi.md#get_options_interval_by_contract) | **GET** /options/interval/{identifier} | Options Intervals By Contract
 *IntrinioSDK::OptionsApi* | [**get_options_interval_movers**](docs/OptionsApi.md#get_options_interval_movers) | **GET** /options/interval/movers | Options Intervals Movers
 *IntrinioSDK::OptionsApi* | [**get_options_interval_movers_change**](docs/OptionsApi.md#get_options_interval_movers_change) | **GET** /options/interval/movers/change | Options Intervals Movers By Change
@@ -226,6 +230,8 @@ Class | Method | HTTP request | Description
 *IntrinioSDK::OwnersApi* | [**institutional_holdings_by_owner**](docs/OwnersApi.md#institutional_holdings_by_owner) | **GET** /owners/{identifier}/institutional_holdings | Institutional Holdings by Owner
 *IntrinioSDK::OwnersApi* | [**search_owners**](docs/OwnersApi.md#search_owners) | **GET** /owners/search | Search Owners
 *IntrinioSDK::SecurityApi* | [**get_all_securities**](docs/SecurityApi.md#get_all_securities) | **GET** /securities | All Securities
+*IntrinioSDK::SecurityApi* | [**get_securities_daily_short_volume**](docs/SecurityApi.md#get_securities_daily_short_volume) | **GET** /securities/daily_short_volume | Daily Short Volume
+*IntrinioSDK::SecurityApi* | [**get_securities_daily_short_volume_consolidated**](docs/SecurityApi.md#get_securities_daily_short_volume_consolidated) | **GET** /securities/daily_short_volume/consolidated | Daily Short Volume Consolidated
 *IntrinioSDK::SecurityApi* | [**get_securities_latest_dividend_records**](docs/SecurityApi.md#get_securities_latest_dividend_records) | **GET** /securities/dividends/latest | Latest Dividend Records for All Securities
 *IntrinioSDK::SecurityApi* | [**get_securities_latest_earnings_records**](docs/SecurityApi.md#get_securities_latest_earnings_records) | **GET** /securities/earnings/latest | Latest Earnings Records for All Securities
 *IntrinioSDK::SecurityApi* | [**get_securities_short_interest**](docs/SecurityApi.md#get_securities_short_interest) | **GET** /securities/short_interest | Latest Short Interest
@@ -357,6 +363,7 @@ Class | Method | HTTP request | Description
 ## Models
 
  - [IntrinioSDK::AccountCurrentUsage](docs/AccountCurrentUsage.md)
+ - [IntrinioSDK::AccountWebsocketStatus](docs/AccountWebsocketStatus.md)
  - [IntrinioSDK::AccumulationDistributionIndexTechnicalValue](docs/AccumulationDistributionIndexTechnicalValue.md)
  - [IntrinioSDK::ApiResponseAccountUsages](docs/ApiResponseAccountUsages.md)
  - [IntrinioSDK::ApiResponseAccountUsagesAccount](docs/ApiResponseAccountUsagesAccount.md)
@@ -425,6 +432,8 @@ Class | Method | HTTP request | Description
  - [IntrinioSDK::ApiResponseOptionsPricesEod](docs/ApiResponseOptionsPricesEod.md)
  - [IntrinioSDK::ApiResponseOptionsRealtime](docs/ApiResponseOptionsRealtime.md)
  - [IntrinioSDK::ApiResponseOptionsStatsRealtime](docs/ApiResponseOptionsStatsRealtime.md)
+ - [IntrinioSDK::ApiResponseOptionsSurface](docs/ApiResponseOptionsSurface.md)
+ - [IntrinioSDK::ApiResponseOptionsSurfaceInterpolatedIv](docs/ApiResponseOptionsSurfaceInterpolatedIv.md)
  - [IntrinioSDK::ApiResponseOptionsTickers](docs/ApiResponseOptionsTickers.md)
  - [IntrinioSDK::ApiResponseOptionsUnusualActivity](docs/ApiResponseOptionsUnusualActivity.md)
  - [IntrinioSDK::ApiResponseOwnerInsiderTransactionFilings](docs/ApiResponseOwnerInsiderTransactionFilings.md)
@@ -436,6 +445,8 @@ Class | Method | HTTP request | Description
  - [IntrinioSDK::ApiResponseSICIndices](docs/ApiResponseSICIndices.md)
  - [IntrinioSDK::ApiResponseSICIndicesSearch](docs/ApiResponseSICIndicesSearch.md)
  - [IntrinioSDK::ApiResponseSecurities](docs/ApiResponseSecurities.md)
+ - [IntrinioSDK::ApiResponseSecuritiesDailyShortVolume](docs/ApiResponseSecuritiesDailyShortVolume.md)
+ - [IntrinioSDK::ApiResponseSecuritiesDailyShortVolumeConsolidated](docs/ApiResponseSecuritiesDailyShortVolumeConsolidated.md)
  - [IntrinioSDK::ApiResponseSecuritiesDividendLatest](docs/ApiResponseSecuritiesDividendLatest.md)
  - [IntrinioSDK::ApiResponseSecuritiesEarningsLatest](docs/ApiResponseSecuritiesEarningsLatest.md)
  - [IntrinioSDK::ApiResponseSecuritiesSearch](docs/ApiResponseSecuritiesSearch.md)
@@ -497,6 +508,7 @@ Class | Method | HTTP request | Description
  - [IntrinioSDK::ApiResponseStockMarketIndexHistoricalData](docs/ApiResponseStockMarketIndexHistoricalData.md)
  - [IntrinioSDK::ApiResponseStockMarketIndices](docs/ApiResponseStockMarketIndices.md)
  - [IntrinioSDK::ApiResponseStockMarketIndicesSearch](docs/ApiResponseStockMarketIndicesSearch.md)
+ - [IntrinioSDK::ApiResponseWebsocketStatuses](docs/ApiResponseWebsocketStatuses.md)
  - [IntrinioSDK::ApiResponseZacksAnalystRatings](docs/ApiResponseZacksAnalystRatings.md)
  - [IntrinioSDK::ApiResponseZacksEBITDAConsensus](docs/ApiResponseZacksEBITDAConsensus.md)
  - [IntrinioSDK::ApiResponseZacksEPSEstimates](docs/ApiResponseZacksEPSEstimates.md)
@@ -530,6 +542,8 @@ Class | Method | HTTP request | Description
  - [IntrinioSDK::CompanyPublicFloat](docs/CompanyPublicFloat.md)
  - [IntrinioSDK::CompanySharesOutstanding](docs/CompanySharesOutstanding.md)
  - [IntrinioSDK::CompanySummary](docs/CompanySummary.md)
+ - [IntrinioSDK::DailyShortVolume](docs/DailyShortVolume.md)
+ - [IntrinioSDK::DailyShortVolumeConsolidated](docs/DailyShortVolumeConsolidated.md)
  - [IntrinioSDK::DataTag](docs/DataTag.md)
  - [IntrinioSDK::DataTagSummary](docs/DataTagSummary.md)
  - [IntrinioSDK::DetrendedPriceOscillatorTechnicalValue](docs/DetrendedPriceOscillatorTechnicalValue.md)
@@ -610,6 +624,8 @@ Class | Method | HTTP request | Description
  - [IntrinioSDK::OptionSnapshotGroup](docs/OptionSnapshotGroup.md)
  - [IntrinioSDK::OptionSnapshotsResult](docs/OptionSnapshotsResult.md)
  - [IntrinioSDK::OptionStatsRealtime](docs/OptionStatsRealtime.md)
+ - [IntrinioSDK::OptionSurfaceDatum](docs/OptionSurfaceDatum.md)
+ - [IntrinioSDK::OptionSurfaceFace](docs/OptionSurfaceFace.md)
  - [IntrinioSDK::OptionSyntheticGreeksRealtime](docs/OptionSyntheticGreeksRealtime.md)
  - [IntrinioSDK::OptionTrades](docs/OptionTrades.md)
  - [IntrinioSDK::OptionTradesResult](docs/OptionTradesResult.md)
